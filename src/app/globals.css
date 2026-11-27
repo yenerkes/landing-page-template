@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --mist: #f4f4f4;
+  --ash: #e4e4e4;
+  --muted: #737373;
+  --smoke: #8a8a8a;
+  --faint: #525252;
+  --line: #e7e7e7;
+  --ok: #22c55e;
+  --bad: #ef4444;
+  --warn: #f59e0b;
+  --info: #60a5fa;
+  --aria-a: #ddd3ff;
+  --aria-b: #8b6cf6;
+  --aria-c: #5131d0;
+  --hero-blue: rgb(16 46 116);
+  --shadow-window: 0 30px 60px -30px #000000e6;
+  --shadow-float: 0 24px 48px -20px #000000cc;
+  --radius-window: 20px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ash: var(--ash);
+  --color-muted: var(--muted);
+  --color-smoke: var(--smoke);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-warn: var(--warn);
+  --color-info: var(--info);
+  --color-aria: var(--aria-b);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+.dark {
+  --ink: #f4f4f4;
+  --paper: #111113;
+  --mist: #1b1c1f;
+  --ash: #2e2f33;
+  --muted: #a3a3a3;
+  --smoke: #8a8a8a;
+  --faint: #c4c4c4;
+  --line: #2c2d31;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #ddd3ff;
+  color: #1a0a4a;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes swirl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes terminal-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+.animate-live {
+  animation: pulse-live 1.8s ease-in-out infinite;
+}
+
+.aria-swirl {
+  background:
+    radial-gradient(
+      circle at 30% 28%,
+      rgb(209 198 255) 0%,
+      rgb(209 198 255) 14%,
+      transparent 42%
+    ),
+    conic-gradient(
+      from 90deg at 54% 56%,
+      #c9bcff,
+      #7048f6,
+      #5131d0,
+      #a78bfa,
+      #c9bcff
+    );
+  animation: swirl 8s linear infinite;
+}
+
+.hero-overlay {
+  background:
+    radial-gradient(
+      70% 42% at 50% 24%,
+      rgb(16 46 116 / 0.55),
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgb(16 46 116 / 0.6) 0%,
+      rgb(16 46 116 / 0.32) 34%,
+      transparent 58%
+    );
+}
+
+.mask-fade-x {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
